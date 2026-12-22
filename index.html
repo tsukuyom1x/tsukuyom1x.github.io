@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yaroslav Prudnikov — Game Designer Portfolio & CV</title>
+  <meta name="description" content="Yaroslav Prudnikov interactive portfolio and CV." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter (UI/Body) & JetBrains Mono (Metadata/Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Configuration for Custom Palette & Fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0d0e12',
+            surface: '#14161d',
+            'surface-hover': '#1b1e28',
+            border: '#252936',
+            ink: '#f4f4f6',
+            muted: '#9ca3af',
+            amber: {
+              accent: '#f5a623',
+              glow: 'rgba(245, 166, 35, 0.15)',
+            },
+            teal: {
+              accent: '#4fd1c5',
+              glow: 'rgba(79, 209, 197, 0.15)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Background with Subtle Editorial Grid Texture */
+    body {
+      background-color: #0d0e12;
+      color: #f4f4f6;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Radial Ambient Glow at Top */
+    .hero-glow {
+      background: radial-gradient(circle at 20% 20%, rgba(245, 166, 35, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(79, 209, 197, 0.07) 0%, transparent 40%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0e12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252936;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a4054;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stylish CSS Geometric Cover Art Patterns for Project Cards */
+    .cover-narrative {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(245, 166, 35, 0.35), transparent 55%),
+        linear-gradient(135deg, #1b1613 0%, #2d1f14 50%, #14161d 100%);
+    }
+    .cover-level {
+      background:
+        linear-gradient(to right, rgba(79, 209, 197, 0.12) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(to bottom, rgba(79, 209, 197, 0.12) 1px, transparent 1px) 0 0 / 24px 24px,
+        radial-gradient(circle at 30% 70%, rgba(79, 209, 197, 0.25), transparent 60%),
+        linear-gradient(135deg, #0f1b1e 0%, #142228 100%);
+    }
+    .cover-systems {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(245, 166, 35, 0.18), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 14px),
+        linear-gradient(135deg, #141620 0%, #1e1b29 100%);
+    }
+    .cover-jam {
+      background:
+        radial-gradient(circle at 80% 75%, rgba(79, 209, 197, 0.3), transparent 50%),
+        radial-gradient(circle at 20% 25%, rgba(245, 166, 35, 0.28), transparent 50%),
+        linear-gradient(135deg, #18141c 0%, #141820 100%);
+    }
+
+    /* Filter Button Active State */
+    .filter-btn.active {
+      background-color: #f5a623;
+      color: #0d0e12;
+      border-color: #f5a623;
+      font-weight: 600;
+    }
+
+    /* Modal Backdrop Transition */
+    #project-modal {
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #project-modal.hidden-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #project-modal .modal-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #project-modal.hidden-modal .modal-panel {
+      transform: translateY(20px) scale(0.98);
+    }
+
+    /* Print / Save PDF CV Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        background-image: none !important;
+      }
+      header,
+      #projects,
+      #contact,
+      .no-print,
+      #toast,
+      #project-modal,
+      .hero-glow {
+        display: none !important;
+      }
+      main {
+        padding-top: 0 !important;
+      }
+      #about, #skills, #cv {
+        padding: 1.5rem 0 !important;
+        border: none !important;
+      }
+      .print-card {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        color: #111827 !important;
+        box-shadow: none !important;
+      }
+      .print-text-dark {
+        color: #111827 !important;
+      }
+      .print-text-muted {
+        color: #4b5563 !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      a {
+        text-decoration: none !important;
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-accent selection:text-obsidian">
+
+  <!-- Ambient Top Glow -->
+  <div class="hero-glow pointer-events-none fixed inset-0 z-0"></div>
+
+  <!-- =================================================================
+       1. STICKY NAVIGATION BAR
+       ================================================================= -->
+  <header class="sticky top-0 z-40 border-b border-border/80 bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <!-- Logo / Name (EDITABLE) -->
+      <a href="#about" class="group flex items-center gap-3 focus:outline-none">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-accent/40 bg-amber-accent/10 font-mono text-sm font-bold text-amber-accent transition-transform group-hover:scale-105">
+          AR
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-bold tracking-tight text-ink">Yaroslav Prudnikov</div>
+          <div class="font-mono text-[11px] text-muted">Game Designer</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
+        <a href="#about" class="text-sm font-medium text-muted transition-colors hover:text-ink">About</a>
+        <a href="#projects" class="text-sm font-medium text-muted transition-colors hover:text-ink">Projects</a>
+        <a href="#skills" class="text-sm font-medium text-muted transition-colors hover:text-ink">Skills</a>
+        <a href="#cv" class="text-sm font-medium text-muted transition-colors hover:text-ink">Experience / CV</a>
+        <a href="#contact" class="text-sm font-medium text-muted transition-colors hover:text-ink">Contact</a>
+      </nav>
+
+      <!-- Availability Status Pill + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <span class="hidden items-center gap-2 rounded-full border border-teal-accent/30 bg-teal-accent/10 px-3 py-1.5 font-mono text-[11px] font-medium text-teal-accent sm:inline-flex">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-accent opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-teal-accent"></span>
+          </span>
+          Open to Roles &amp; Jams
+        </span>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-ink transition hover:bg-surface-hover md:hidden">
+          <svg id="icon-menu" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden border-t border-border bg-surface px-5 py-4 md:hidden">
+      <div class="flex flex-col space-y-3">
+        <a href="#about" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-surface-hover">About</a>
+        <a href="#projects" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-surface-hover">Projects</a>
+        <a href="#skills" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-surface-hover">Skills</a>
+        <a href="#cv" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-surface-hover">Experience / CV</a>
+        <a href="#contact" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-surface-hover">Contact</a>
+        <div class="pt-2">
+          <span class="inline-flex items-center gap-2 rounded-full border border-teal-accent/30 bg-teal-accent/10 px-3 py-1 font-mono text-[11px] font-medium text-teal-accent">
+            <span class="h-2 w-2 rounded-full bg-teal-accent"></span>
+            Open to Roles &amp; Jams
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- =================================================================
+         2. HERO SECTION
+         ================================================================= -->
+    <section id="about" class="mx-auto max-w-6xl px-5 pb-16 pt-16 sm:px-8 sm:pt-24 lg:pb-24">
+      <div class="max-w-3xl">
+        <!-- Tagline Eyebrow -->
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-xs text-amber-accent">
+          <span>//</span>
+          <span class="print-text-dark">Narrative, Systems &amp; Level Design</span>
+        </div>
+
+        <!-- Name & Headline -->
+        <h1 class="print-text-dark text-4xl font-extrabold tracking-tight text-ink sm:text-6xl sm:leading-[1.08]">
+          Hi, I'm <span class="text-amber-accent">Yaroslav</span>.<br />
+          I design worlds players want to stay in.
+        </h1>
+
+        <!-- Intro -->
+        <p class="print-text-muted mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          I'm an aspiring game designer focused on tight gameplay loops, branching narrative architecture, and readable level layouts. I love turning paper prototypes into playable builds across Unity, Godot, and Ren'Py.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="no-print mt-8 flex flex-wrap items-center gap-4">
+          <a href="#projects"
+             class="inline-flex items-center gap-2 rounded-lg bg-amber-accent px-6 py-3 text-sm font-semibold text-obsidian shadow-lg shadow-amber-accent/20 transition hover:brightness-110">
+            View Projects
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <button type="button" onclick="window.print()"
+                  class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:border-teal-accent/60 hover:bg-surface-hover">
+            <svg class="h-4 w-4 text-teal-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download CV (PDF)
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Quick-Stats Row -->
+      <div class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+        <div class="print-card rounded-xl border border-border bg-surface/80 p-5 backdrop-blur-sm">
+          <div class="font-mono text-2xl font-bold text-ink print-text-dark sm:text-3xl">02</div>
+          <div class="mt-1 font-mono text-xs uppercase tracking-wider text-muted print-text-muted">Games Shipped</div>
+        </div>
+        <div class="print-card rounded-xl border border-border bg-surface/80 p-5 backdrop-blur-sm">
+          <div class="font-mono text-2xl font-bold text-amber-accent sm:text-3xl">01</div>
+          <div class="mt-1 font-mono text-xs uppercase tracking-wider text-muted print-text-muted">Game Jams</div>
+        </div>
+        <div class="print-card rounded-xl border border-border bg-surface/80 p-5 backdrop-blur-sm">
+          <div class="font-mono text-2xl font-bold text-teal-accent sm:text-3xl">03</div>
+          <div class="mt-1 font-mono text-xs uppercase tracking-wider text-muted print-text-muted">Engines Used</div>
+        </div>
+        <div class="print-card rounded-xl border border-border bg-surface/80 p-5 backdrop-blur-sm">
+          <div class="font-mono text-2xl font-bold text-ink print-text-dark sm:text-3xl">2026</div>
+          <div class="mt-1 font-mono text-xs uppercase tracking-wider text-muted print-text-muted">Ready to Join</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. INTERACTIVE PROJECTS PORTFOLIO
+         ================================================================= -->
+    <section id="projects" class="border-t border-border/70 py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <!-- Section Header + Filter Buttons -->
+        <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-amber-accent">01 / Selected Work</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Featured Projects</h2>
+            <p class="mt-2 max-w-xl text-sm text-muted sm:text-base">
+              Click any card to open the full design breakdown, challenges solved, and playable links.
+            </p>
+          </div>
+
+          <!-- Category Filters -->
+          <div id="filter-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by discipline">
+            <button type="button" data-filter="All" class="filter-btn active rounded-full border border-border bg-surface px-4 py-1.5 font-mono text-xs text-muted transition hover:border-amber-accent/60 hover:text-ink">All</button>
+            <button type="button" data-filter="Narrative / VN" class="filter-btn rounded-full border border-border bg-surface px-4 py-1.5 font-mono text-xs text-muted transition hover:border-amber-accent/60 hover:text-ink">Narrative / VN</button>
+            <button type="button" data-filter="Level Design" class="filter-btn rounded-full border border-border bg-surface px-4 py-1.5 font-mono text-xs text-muted transition hover:border-amber-accent/60 hover:text-ink">Level Design</button>
+            <button type="button" data-filter="Systems" class="filter-btn rounded-full border border-border bg-surface px-4 py-1.5 font-mono text-xs text-muted transition hover:border-amber-accent/60 hover:text-ink">Systems</button>
+            <button type="button" data-filter="Game Jam" class="filter-btn rounded-full border border-border bg-surface px-4 py-1.5 font-mono text-xs text-muted transition hover:border-amber-accent/60 hover:text-ink">Game Jam</button>
+          </div>
+        </div>
+
+        <!-- Project Cards Grid (Rendered Dynamically from JS Array) -->
+        <div id="projects-grid" class="mt-10 grid gap-6 md:grid-cols-2">
+          <!-- JS injects cards here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. SKILLS & TOOLKIT SECTION
+         ================================================================= -->
+    <section id="skills" class="border-t border-border/70 py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal">
+          <p class="font-mono text-xs uppercase tracking-widest text-teal-accent">02 / Toolkit</p>
+          <h2 class="print-text-dark mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Skills &amp; Software</h2>
+          <p class="print-text-muted mt-2 max-w-xl text-sm text-muted sm:text-base">
+            Core disciplines and production tools I use to take ideas from sketches to playable prototypes.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Category 1: Design Disciplines -->
+          <div class="reveal print-card group rounded-2xl border border-border bg-surface p-6 transition hover:border-amber-accent/50">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-amber-accent/30 bg-amber-accent/10 text-amber-accent">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <h3 class="print-text-dark text-base font-semibold text-ink">Design Disciplines</h3>
+            <ul class="mt-4 space-y-3 font-mono text-xs">
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>Narrative / Branching</span><span class="text-amber-accent">90%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[90%] rounded-full bg-amber-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>GDD &amp; Documentation</span><span class="text-amber-accent">85%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[85%] rounded-full bg-amber-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>Core Loop / Systems</span><span class="text-amber-accent">85%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[85%] rounded-full bg-amber-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span> Game Balance </span><span class="text-amber-accent">70%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[70%] rounded-full bg-amber-accent"></div></div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 2: Engines & Tools -->
+          <div class="reveal print-card group rounded-2xl border border-border bg-surface p-6 transition hover:border-teal-accent/50">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-teal-accent/30 bg-teal-accent/10 text-teal-accent">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+              </svg>
+            </div>
+            <h3 class="print-text-dark text-base font-semibold text-ink">Engines &amp; Tools</h3>
+            <ul class="mt-4 space-y-3 font-mono text-xs">
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span> Ren'Py / Twine </span><span class="text-teal-accent">90%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[90%] rounded-full bg-teal-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>Unity (2D &amp; 3D)</span><span class="text-teal-accent">75%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[75%] rounded-full bg-teal-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span> MS Excel / Google Sheets </span><span class="text-teal-accent">95%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[95%] rounded-full bg-teal-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>Jira</span><span class="text-teal-accent">85%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[85%] rounded-full bg-teal-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>UML</span><span class="text-teal-accent">80%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[80%] rounded-full bg-teal-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>Figma</span><span class="text-teal-accent">80%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[80%] rounded-full bg-teal-accent"></div></div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 3: Scripting & Web -->
+          <div class="reveal print-card group rounded-2xl border border-border bg-surface p-6 transition hover:border-amber-accent/50">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-amber-accent/30 bg-amber-accent/10 text-amber-accent">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="print-text-dark text-base font-semibold text-ink">Scripting &amp; Web</h3>
+            <ul class="mt-4 space-y-3 font-mono text-xs">
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>C# (Gameplay)</span><span class="text-amber-accent">70%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[70%] rounded-full bg-amber-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span> Python</span><span class="text-amber-accent">90%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[90%] rounded-full bg-amber-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>HTML / CSS / JS</span><span class="text-amber-accent">70%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[70%] rounded-full bg-amber-accent"></div></div>
+              </li>
+              <li>
+                <div class="mb-1 flex justify-between text-ink print-text-dark"><span>Git / GitHub</span><span class="text-amber-accent">85%</span></div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-obsidian"><div class="h-full w-[85%] rounded-full bg-amber-accent"></div></div>
+              </li>
+            </ul>
+          </div>
+
+       
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. INTERACTIVE CV / TIMELINE SECTION
+         ================================================================= -->
+    <section id="cv" class="border-t border-border/70 py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-amber-accent">03 / Curriculum Vitae</p>
+            <h2 class="print-text-dark mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Experience &amp; Education</h2>
+          </div>
+          <button type="button" onclick="window.print()"
+                  class="no-print inline-flex items-center justify-center gap-2 self-start rounded-lg border border-border bg-surface px-4 py-2.5 font-mono text-xs font-medium text-ink transition hover:border-amber-accent hover:text-amber-accent sm:self-auto">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Print / Save PDF CV
+          </button>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="mt-12 grid gap-10 lg:grid-cols-2">
+          <!-- Column A: Experience & Achievements -->
+          <div>
+            <h3 class="print-text-dark mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-teal-accent">
+              <span class="h-2 w-2 rounded-full bg-teal-accent"></span>
+              Game Jams &amp; Experience
+            </h3>
+            <div class="space-y-6 border-l border-border pl-6">
+              <!-- Item 1 -->
+              <div class="reveal relative">
+                <span class="absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-obsidian bg-amber-accent"></span>
+                <div class="font-mono text-xs text-amber-accent">2026 — Present</div>
+                <h4 class="print-text-dark mt-1 text-lg font-semibold text-ink">Indie Game Designer &amp; Prototyper</h4>
+                <div class="print-text-muted text-xs text-muted">Self-Directed </div>
+                <p class="print-text-muted mt-2 text-sm leading-relaxed text-muted">
+                  Designing a wuxia visual novel game, leveraging game design and development skills obtained throughout my studies and practice.
+                </p>
+              </div>
+              <!-- Item 2 -->
+              <div class="reveal relative">
+                <span class="absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-obsidian bg-teal-accent"></span>
+                <div class="font-mono text-xs text-teal-accent">2024</div>
+                <h4 class="print-text-dark mt-1 text-lg font-semibold text-ink">Finalist</h4>
+                <div class="print-text-muted text-xs text-muted">All-Russian Game Development Contest "Start Game"</div>
+                <p class="print-text-muted mt-2 text-sm leading-relaxed text-muted">
+                  Created and presented a concept of an RPG based on Karelian-Finnish folklore, qualifying for the final and placing 12th out of 40 finalists in the Game Design category.
+                </p>
+              </div>
+              <!-- Item 3 -->
+              <div class="reveal relative">
+                <span class="absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-obsidian bg-border"></span>
+                <div class="font-mono text-xs text-muted">2023</div>
+                <h4 class="print-text-dark mt-1 text-lg font-semibold text-ink">Partcipant</h4>
+                <div class="print-text-muted text-xs text-muted">All-Russian Game Development Contest "Start Game"</div>
+                <p class="print-text-muted mt-2 text-sm leading-relaxed text-muted">
+                  Took part in 2023 edition of the largest Russian game dev contest, creating a concept of a puzzle game based on Tatar mythology.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column B: Education & Certifications -->
+          <div>
+            <h3 class="print-text-dark mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-amber-accent">
+              <span class="h-2 w-2 rounded-full bg-amber-accent"></span>
+              Education &amp; Certifications
+            </h3>
+            <div class="space-y-6 border-l border-border pl-6">
+              <!-- Item 1 -->
+              <div class="reveal relative">
+                <span class="absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-obsidian bg-amber-accent"></span>
+                <div class="font-mono text-xs text-amber-accent">2022 — 2027</div>
+                <h4 class="print-text-dark mt-1 text-lg font-semibold text-ink">B.Sc. in Computer Science (Game Development Track) </h4>
+                <div class="print-text-muted text-xs text-muted">Innopolis University • Russia</div>
+                <p class="print-text-muted mt-2 text-sm leading-relaxed text-muted">
+                  Focused coursework in game mechanics, interactive storytelling, UI/UX principles, and narrative design.
+                </p>
+              </div>
+              <!-- Item 2 -->
+              <div class="reveal relative">
+                <span class="absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-obsidian bg-teal-accent"></span>
+                <div class="font-mono text-xs text-teal-accent">2025</div>
+                <h4 class="print-text-dark mt-1 text-lg font-semibold text-ink">Level Design Fundamentals Certificate</h4>
+                <div class="print-text-muted text-xs text-muted">Online Bootcamp / Self-Study</div>
+                <p class="print-text-muted mt-2 text-sm leading-relaxed text-muted">
+                  Completed intensive greyboxing labs covering sightlines, pacing beats, spatial storytelling, and combat arena flow.
+                </p>
+              </div>
+              <!-- Item 3 -->
+              <div class="reveal relative">
+                <span class="absolute -left-[29px] top-1.5 h-3 w-3 rounded-full border-2 border-obsidian bg-border"></span>
+                <div class="font-mono text-xs text-muted">2024</div>
+                <h4 class="print-text-dark mt-1 text-lg font-semibold text-ink">Game Design Course</h4>
+                <div class="print-text-muted text-xs text-muted">Netologiya</div>
+                <p class="print-text-muted mt-2 text-sm leading-relaxed text-muted">
+                  Built foundational 2D/3D scenes, prefab workflows, simple C# scripts, and basic lighting setups.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. CONTACT SECTION
+         ================================================================= -->
+    <section id="contact" class="border-t border-border/70 py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid gap-12 lg:grid-cols-5">
+          <!-- Left Info & Socials -->
+          <div class="reveal lg:col-span-2">
+            <p class="font-mono text-xs uppercase tracking-widest text-teal-accent">04 / Get In Touch</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl">Let's build something playable.</h2>
+            <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+              I'm open to junior game design roles, narrative internships, freelance writing, and weekend game jams. Reach out anytime!
+            </p>
+
+            <!-- Email Copy-to-Clipboard Box  -->
+            <div class="mt-8 rounded-xl border border-border bg-surface p-4">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Direct Email</div>
+              <div class="mt-2 flex items-center justify-between gap-2">
+                <span id="email-text" class="truncate font-mono text-sm text-ink">y.prudnikov@outlook.com</span>
+                <button type="button" id="copy-email-btn"
+                        class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-accent/40 bg-amber-accent/10 px-3 py-1.5 font-mono text-xs font-medium text-amber-accent transition hover:bg-amber-accent hover:text-obsidian">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="https://github.com/tsukuyom1x" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 font-mono text-xs text-muted transition hover:border-ink/40 hover:text-ink">
+                GitHub
+              </a>
+              <a href="https://tsukuyom1x.itch.io/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 font-mono text-xs text-muted transition hover:border-amber-accent/60 hover:text-amber-accent">
+                itch.io
+              </a>
+              <a href="https://www.linkedin.com/in/yaroslav-prudnikov-ba7704447" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 font-mono text-xs text-muted transition hover:border-teal-accent/60 hover:text-teal-accent">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Client-Side Contact Form -->
+          <div class="reveal lg:col-span-3">
+            <form id="contact-form" action="https://formspree.io/f/meakrybd" method="POST" class="rounded-2xl border border-border bg-surface p-6 sm:p-8" novalidate>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="name" class="mb-2 block font-mono text-xs text-muted">Name</label>
+                  <input type="text" id="name" name="name" placeholder="Jordan Lee" required
+                         class="w-full rounded-lg border border-border bg-obsidian px-4 py-3 text-sm text-ink placeholder-muted/50 focus:border-amber-accent focus:outline-none focus:ring-1 focus:ring-amber-accent" />
+                </div>
+                <div>
+                  <label for="email" class="mb-2 block font-mono text-xs text-muted">Email</label>
+                  <input type="email" id="email" name="email" placeholder="jordan@studio.com" required
+                         class="w-full rounded-lg border border-border bg-obsidian px-4 py-3 text-sm text-ink placeholder-muted/50 focus:border-amber-accent focus:outline-none focus:ring-1 focus:ring-amber-accent" />
+                </div>
+              </div>
+              <div class="mt-5">
+                <label for="subject" class="mb-2 block font-mono text-xs text-muted">Topic</label>
+                <select id="subject" name="subject"
+                        class="w-full rounded-lg border border-border bg-obsidian px-4 py-3 text-sm text-ink focus:border-amber-accent focus:outline-none focus:ring-1 focus:ring-amber-accent">
+                  <option value="Role / Internship">Job / Internship Offer</option>
+                  <option value="Game Jam">Game Jam Collaboration</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="mt-5">
+                <label for="message" class="mb-2 block font-mono text-xs text-muted">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="Tell me about your project, team, or jam idea..." required
+                          class="w-full rounded-lg border border-border bg-obsidian px-4 py-3 text-sm text-ink placeholder-muted/50 focus:border-amber-accent focus:outline-none focus:ring-1 focus:ring-amber-accent"></textarea>
+              </div>
+
+              <!-- Form Feedback Message -->
+              <div id="form-feedback" class="mt-4 hidden rounded-lg px-4 py-3 text-xs font-medium"></div>
+
+              <button type="submit"
+                      class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-amber-accent px-6 py-3 text-sm font-semibold text-obsidian transition hover:brightness-110 sm:w-auto">
+                Send Message
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print border-t border-border/70 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-center sm:flex-row sm:px-8 sm:text-left">
+      <p class="font-mono text-xs text-muted">&copy; 2026 Yaroslav Prudnikov. Built as a single-file GitHub Pages template.</p>
+      <a href="#about" class="font-mono text-xs text-muted transition hover:text-amber-accent">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       CASE STUDY MODAL / DRAWER
+       ================================================================= -->
+  <div id="project-modal" class="hidden-modal fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-border bg-surface shadow-2xl">
+      <!-- Close Button -->
+      <button type="button" id="modal-close-btn" aria-label="Close Case Study"
+              class="sticky top-4 float-right mr-4 mt-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-obsidian/90 text-muted transition hover:border-amber-accent hover:text-ink">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Header Banner -->
+      <div id="modal-banner" class="relative flex min-h-[180px] flex-col justify-end border-b border-border p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modal-category" class="rounded-full bg-amber-accent/15 px-3 py-1 font-mono text-[11px] font-medium text-amber-accent"></span>
+          <span id="modal-engine" class="rounded-full border border-border bg-obsidian/70 px-3 py-1 font-mono text-[11px] text-teal-accent"></span>
+          <span id="modal-year" class="font-mono text-[11px] text-muted"></span>
+        </div>
+        <h3 id="modal-title" class="mt-3 text-2xl font-bold text-ink sm:text-3xl"></h3>
+        <p id="modal-role" class="mt-1 font-mono text-xs text-muted"></p>
+      </div>
+
+      <!-- Modal Body Content -->
+      <div class="space-y-6 p-6 sm:p-8">
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-widest text-amber-accent">Overview</h4>
+          <p id="modal-overview" class="mt-2 text-sm leading-relaxed text-ink/90"></p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="rounded-xl border border-border bg-obsidian/60 p-4">
+            <h4 class="font-mono text-xs uppercase tracking-widest text-teal-accent">Key Mechanics &amp; Deliverables</h4>
+            <ul id="modal-mechanics" class="mt-3 space-y-2 text-sm text-muted"></ul>
+          </div>
+          <div class="rounded-xl border border-border bg-obsidian/60 p-4">
+            <h4 class="font-mono text-xs uppercase tracking-widest text-amber-accent">Challenges &amp; Solutions</h4>
+            <p id="modal-challenges" class="mt-3 text-sm leading-relaxed text-muted"></p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-widest text-muted">Tools Used</h4>
+          <div id="modal-tools" class="mt-2.5 flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- External Action Links -->
+        <div id="modal-links" class="flex flex-wrap gap-3 border-t border-border pt-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (for Copy-to-Clipboard) -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-teal-accent/40 bg-surface px-5 py-2.5 font-mono text-xs text-teal-accent opacity-0 shadow-xl transition-all duration-300">
+    Email copied to clipboard!
+  </div>
+
+  <!-- =================================================================
+       JAVASCRIPT: EASY-TO-EDIT PROJECT DATA & INTERACTIONS
+       ================================================================= -->
+  <script>
+    /**
+     * =================================================================
+     * PROJECT DATA ARRAY (EDIT HERE TO ADD OR CHANGE YOUR PROJECTS)
+     * Each object populates both a Portfolio Card and its Case Study Modal.
+     * coverClass options: 'cover-narrative', 'cover-level', 'cover-systems', 'cover-jam'
+     * =================================================================
+     */
+    const PROJECTS = [
+      {
+        id: 'starforged-ruins',
+        title: 'Starforged Ruins',
+        category: 'Full Development',
+        engine: "Unity",
+        year: '2025',
+        role: 'Game Designer, Developer',
+        hook: 'An escape game set in an mysterious temple full of secrets.',
+        coverClass: 'cover-narrative',
+        iconSVG: `<svg class="h-8 w-8 text-amber-accent" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`,
+        overview: 'Starforged Ruins is an escape game about a wandering scholar who gets trapped by the landslide in an abandoned temple. He has to explore it and uncover its secrets, while searching for a way out and solving ancient puzzles.',
+        mechanics: [
+          'Multiple interactive puzzle mini-games inspired by Chinese folklore and culture',
+          'Solving puzzles gradually gets the player closer to opening the exit',
+          'Inventory system provides players with a way of interacting with the environment',
+          'Immersive UI and ambient audio cues'
+        ],
+        challenges: 'Balancing puzzles quantity and difficulty. I conducted multiple play tests and used feedback to either get rid of some puzzles or enhance existing ones so players would not get stuck.',
+        tools: ['Unity', 'C#', 'Google Sheets', 'Google Docs'],
+        links: [
+          { label: 'Playable Prototype', url: 'https://tsukuyom1x.itch.io/starforged-ruins', primary: true },
+          { label: 'Documentation Set', url: 'https://drive.google.com/drive/folders/1sEbB_XRlZVZUgDylHKoe0OBYB0q1924n?usp=sharing', primary: false }
+        ]
+      },
+      {
+        id: 'chronobang',
+        title: 'ChronoBANG!',
+        category: 'Full Development',
+        engine: 'Unity',
+        year: '2024',
+        role: 'Game Designer, Developer',
+        hook: 'A first-person shooter designed around time manipulation.',
+        coverClass: 'cover-level',
+        iconSVG: `<svg class="h-8 w-8 text-teal-accent" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
+        overview: 'ChronoBANG! is an FPS game which incorporates time manipulation mechanics. The player engages in thrilling combat scenarios where they can strategically utilize time manipulation to solve problems and complete levels.',
+        mechanics: [
+          'Time can be slowed down, sped up or frozen by picking up and activating Time Artifacts found within the level.',
+          'Player and enemies use firearms (pistols, guns etc) for combat.',
+          'Enemy AI patrols the level and shoots player on sight.'
+        ],
+        challenges: 'During early playtests, players repeatedly got lost in the central atrium. I lowered the balcony railing height, introduced warm amber directional lights on the objective door, and added a diagonal leading line on the floor to improve navigation time by 40%.',
+        tools: ['Unity', 'C#', 'Google Sheets', 'Google Docs'],
+        links: [
+          { label: 'Playable Prototype', url: 'https://tsukuyom1x.itch.io/chronobang', primary: true },
+          { label: 'Concept Document', url: 'https://docs.google.com/document/d/144Go3Sl6H0bOEvG8waukk-Bg-nViwJWXCt_tV8it58g/edit?usp=sharing', primary: false }
+        ]
+      },
+      {
+        id: 'Wallachia',
+        title: 'Wallachia: Bloodlines of the Damned',
+        category: 'Narrative',
+        engine: "Ren'Py",
+        year: '2025',
+        role: 'Writer',
+        hook: 'A thrilling visual novel about the curse of Vlad Tepes, which transcends centuries.',
+        coverClass: 'cover-systems',
+        iconSVG: `<svg class="h-8 w-8 text-amber-accent" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+        overview: 'Wallachia is a planned visual novel game about descendants of Vlad Tepes who embark on a quest of preventing his curse from destroying the world. Together, they journey throughout Europe and investigate the details of the curse and their own lives.',
+        mechanics: [
+          "Multiple endings based on player's decisions throughout the entire game",
+          'Immersive athmosphere and ambient soundscapes complement the narrative',
+          'Several stats influence the game plot',
+        ],
+        challenges: '',
+        tools: ['Google Docs'],
+        links: [
+          { label: 'Read Scenario', url: 'https://docs.google.com/document/d/11TFs1M62l2xrPViakQGqu6Ucago0q6gHWVSnP3X2RvQ/edit?usp=sharing', primary: true}
+        ]
+      }
+    ];
+
+    /* -----------------------------------------------------------------
+     * RENDER PROJECT CARDS
+     * ----------------------------------------------------------------- */
+    const projectsGrid = document.getElementById('projects-grid');
+
+    function renderProjects(filter = 'All') {
+      const filtered = filter === 'All'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === filter);
+
+      projectsGrid.innerHTML = filtered.map((project) => `
+        <article class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-amber-accent/60 hover:shadow-2xl hover:shadow-black/40">
+          <!-- CSS Geometric Cover Visual -->
+          <div class="${project.coverClass} relative flex h-44 items-end justify-between border-b border-border p-5">
+            <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-obsidian/65 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+              ${project.iconSVG}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="rounded-full border border-white/10 bg-obsidian/75 px-3 py-1 font-mono text-[11px] text-teal-accent backdrop-blur-sm">
+                ${project.engine}
+              </span>
+              <span class="rounded-full border border-white/10 bg-obsidian/75 px-2.5 py-1 font-mono text-[11px] text-muted backdrop-blur-sm">
+                ${project.year}
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-amber-accent">${project.category}</span>
+              <span class="font-mono text-[11px] text-muted">${project.role}</span>
+            </div>
+            <h3 class="mt-2 text-xl font-bold text-ink transition-colors group-hover:text-amber-accent">
+              ${project.title}
+            </h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">
+              ${project.hook}
+            </p>
+            <div class="mt-6 flex items-center justify-between border-t border-border/80 pt-4">
+              <button type="button" data-project-id="${project.id}"
+                      class="open-modal-btn inline-flex items-center gap-2 font-mono text-xs font-semibold text-ink transition hover:text-amber-accent">
+                Case Study
+                <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+              <span class="font-mono text-[11px] text-muted/70">${project.tools.slice(0, 2).join(' · ')}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // Attach click handlers to all newly rendered Case Study buttons
+      document.querySelectorAll('.open-modal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.dataset.projectId));
+      });
+    }
+
+    /* -----------------------------------------------------------------
+     * CATEGORY FILTERING
+     * ----------------------------------------------------------------- */
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    /* -----------------------------------------------------------------
+     * CASE STUDY MODAL
+     * ----------------------------------------------------------------- */
+    const modal = document.getElementById('project-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+
+    function openModal(projectId) {
+      const p = PROJECTS.find((item) => item.id === projectId);
+      if (!p) return;
+
+      document.getElementById('modal-banner').className =
+        `${p.coverClass} relative flex min-h-[180px] flex-col justify-end border-b border-border p-6 sm:p-8`;
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-engine').textContent = p.engine;
+      document.getElementById('modal-year').textContent = p.year;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-role').textContent = `Role: ${p.role}`;
+      document.getElementById('modal-overview').textContent = p.overview;
+      document.getElementById('modal-challenges').textContent = p.challenges;
+
+      document.getElementById('modal-mechanics').innerHTML = p.mechanics
+        .map((m) => `<li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-accent"></span><span>${m}</span></li>`)
+        .join('');
+
+      document.getElementById('modal-tools').innerHTML = p.tools
+        .map((t) => `<span class="rounded-md border border-border bg-obsidian px-2.5 py-1 font-mono text-xs text-ink">${t}</span>`)
+        .join('');
+
+      document.getElementById('modal-links').innerHTML = p.links
+        .map((l) => l.primary
+          ? `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-amber-accent px-5 py-2.5 text-xs font-semibold text-obsidian transition hover:brightness-110">${l.label} &nearr;</a>`
+          : `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-border bg-obsidian px-5 py-2.5 text-xs font-semibold text-ink transition hover:border-teal-accent hover:text-teal-accent">${l.label} &nearr;</a>`
+        )
+        .join('');
+
+      modal.classList.remove('hidden-modal');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden-modal');
+      document.body.style.overflow = '';
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden-modal')) closeModal();
+    });
+
+    /* -----------------------------------------------------------------
+     * MOBILE HAMBURGER MENU
+     * ----------------------------------------------------------------- */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+
+    function toggleMobileMenu() {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconMenu.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    /* -----------------------------------------------------------------
+     * COPY EMAIL TO CLIPBOARD + TOAST
+     * ----------------------------------------------------------------- */
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const emailText = document.getElementById('email-text');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    copyEmailBtn.addEventListener('click', () => {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = emailText.textContent.trim();
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Email copied to clipboard!');
+    });
+
+    /* -----------------------------------------------------------------
+     * CLIENT-SIDE CONTACT FORM VALIDATION
+     * ----------------------------------------------------------------- */
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      formFeedback.classList.remove('hidden', 'bg-red-500/15', 'text-red-300', 'border-red-500/30', 'bg-teal-accent/15', 'text-teal-accent', 'border-teal-accent/30');
+
+      if (!name || !email || !message) {
+        formFeedback.textContent = 'Please fill in your name, email, and message before sending.';
+        formFeedback.classList.add('border', 'border-red-500/30', 'bg-red-500/15', 'text-red-300');
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        formFeedback.textContent = 'Please enter a valid email address.';
+        formFeedback.classList.add('border', 'border-red-500/30', 'bg-red-500/15', 'text-red-300');
+        return;
+      }
+
+      formFeedback.textContent = `Thanks, ${name}! Your message has been validated and logged (demo mode).`;
+      formFeedback.classList.add('border', 'border-teal-accent/30', 'bg-teal-accent/15', 'text-teal-accent');
+      contactForm.reset();
+    });
+
+    /* -----------------------------------------------------------------
+     * SCROLL-REVEAL ANIMATIONS (IntersectionObserver)
+     * ----------------------------------------------------------------- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Initial render
+    renderProjects('All');
+  </script>
+</body>
+</html>
